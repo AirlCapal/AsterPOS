@@ -44,6 +44,8 @@ import {
   Eye,
   Sliders,
 } from 'lucide-react';
+import AiAssistant from './components/AiAssistant';
+import RevealSection from './components/RevealSection';
 
 // Web3Forms API Endpoint & Access Key
 export const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '35a7a334-8710-4d95-9f54-9ca3d8d9ea4c';
@@ -51,6 +53,7 @@ const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
   const [activeInteractiveTab, setActiveInteractiveTab] = useState('kds');
   const [selectedPaperSize, setSelectedPaperSize] = useState('80mm');
   const [activeFaq, setActiveFaq] = useState(null);
@@ -400,15 +403,15 @@ export default function App() {
       </header>
 
       {/* Hero Section with Startup Hook & Ambient App UI Glimpse */}
-      <section className="relative pt-16 pb-20 sm:pt-24 sm:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10">
+      <section className="relative pt-10 pb-14 sm:pt-24 sm:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10">
         
         {/* Subtle Background UI Glimpse (Perspective Floating Tablet Backdrop with Gradient Mask) */}
         <div 
-          className="absolute inset-x-0 top-12 bottom-0 mx-auto max-w-6xl pointer-events-none select-none -z-10 flex items-center justify-center opacity-30 sm:opacity-40"
+          className="absolute inset-x-0 top-6 sm:top-12 bottom-0 mx-auto max-w-6xl pointer-events-none select-none -z-10 flex items-center justify-center opacity-35 sm:opacity-40"
           aria-hidden="true"
         >
           <div 
-            className="w-full h-[520px] sm:h-[680px] rounded-3xl overflow-hidden shadow-2xl transition-all duration-700"
+            className="w-full h-[380px] sm:h-[680px] rounded-3xl overflow-hidden shadow-2xl transition-all duration-700"
             style={{
               transform: 'perspective(1200px) rotateX(12deg) scale(0.96)',
               maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 45%, transparent 95%), radial-gradient(ellipse at 50% 50%, black 40%, transparent 85%)',
@@ -424,36 +427,39 @@ export default function App() {
             />
           </div>
           {/* Ambient Radial Golden Glow */}
-          <div className="absolute inset-0 bg-radial from-amber-500/10 via-amber-400/5 to-transparent blur-2xl pointer-events-none"></div>
+          <div className="absolute inset-0 bg-radial from-amber-500/15 via-amber-400/5 to-transparent blur-2xl pointer-events-none"></div>
         </div>
 
         <div className="text-center max-w-4xl mx-auto">
           
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/20 bg-amber-400/10 backdrop-blur-md text-amber-300 text-xs font-semibold mb-6 shadow-sm">
-            <Rocket className="w-3.5 h-3.5 text-amber-400" />
-            <span>Are You a Startup, New Cafe, or Opening Soon?</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 backdrop-blur-md text-amber-300 text-[11px] sm:text-xs font-semibold mb-4 sm:mb-6 shadow-sm animate-float-slow">
+            <Rocket className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span>Startup, New Cafe, or Opening Soon?</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-md">
+          <h1 className="text-[2rem] leading-[1.12] sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight drop-shadow-md">
             Opening a Store? <br className="hidden sm:inline" />
-            Don't Waste Your Capital on <span className="text-amber-400">Monthly POS Fees.</span>
+            Don&apos;t Waste Capital on{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400">
+              Monthly POS Fees.
+            </span>
           </h1>
 
-          <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal drop-shadow-sm">
-            When you're starting a business, every peso matters. Aster POS gives you a fast, reliable, and easy-to-use Point of Sale system with <strong className="text-white">zero monthly software fees</strong> and <strong className="text-white">100% offline reliability</strong>.
+          <p className="mt-4 sm:mt-6 text-sm sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal drop-shadow-sm px-1 sm:px-0">
+            Every peso matters when starting out. Aster POS gives you a fast, reliable Point of Sale with <strong className="text-white">zero monthly software fees</strong> and <strong className="text-white">100% offline reliability</strong>.
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <a
               href="#connect"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 shadow-lg shadow-amber-400/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer backdrop-blur-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 shadow-lg shadow-amber-400/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
             >
               <HeartHandshake className="w-4 h-4 mr-2" />
-              Let's Connect • Schedule a Free Demo
+              Let&apos;s Connect • Free Demo
             </a>
             <a
               href="#features"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-[#121a2d]/80 hover:bg-[#18233d] border border-white/10 backdrop-blur-md transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-[#121a2d]/85 hover:bg-[#18233d] border border-white/10 backdrop-blur-md transition-all cursor-pointer active:scale-95"
             >
               Explore Included Features
               <ArrowRight className="w-4 h-4 ml-2" />
@@ -462,35 +468,36 @@ export default function App() {
         </div>
 
         {/* Highlights Bar */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <div className="mt-10 sm:mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto">
           {keyHighlights.map((m, idx) => (
-            <div key={idx} className="p-5 rounded-2xl bg-[#0e1627]/90 backdrop-blur-md border border-white/10 hover:border-amber-400/40 shadow-sm text-center transition-all hover:-translate-y-1">
-              <div className="text-xl sm:text-2xl font-extrabold text-white">{m.val}</div>
-              <div className="text-xs font-semibold text-amber-400 mt-1 uppercase tracking-wider">{m.label}</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">{m.sub}</div>
+            <div key={idx} className="p-3.5 sm:p-5 rounded-2xl bg-[#0e1627]/90 backdrop-blur-md border border-white/10 hover:border-amber-400/40 shadow-sm text-center transition-all hover:-translate-y-1">
+              <div className="text-lg sm:text-2xl font-extrabold text-white">{m.val}</div>
+              <div className="text-[11px] sm:text-xs font-semibold text-amber-400 mt-1 uppercase tracking-wider">{m.label}</div>
+              <div className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug">{m.sub}</div>
             </div>
           ))}
         </div>
 
         {/* Quick Trust Badges Strip */}
-        <div className="mt-10 pt-6 border-t border-white/5 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 max-w-4xl mx-auto">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>One-Time Setup · You Own the Software</span>
+        <div className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-white/5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-[11px] sm:text-xs text-slate-400 max-w-4xl mx-auto">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>One-Time Setup · You Own It</span>
           </div>
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>Free Hardware Compatibility Consultation</span>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>Free Hardware Consultation</span>
           </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-            <span>Ready for Android, Tablets & Thermal Printers</span>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Android, Tablets &amp; Thermal Printers</span>
           </div>
         </div>
       </section>
 
       {/* Startup Friendly / Why Aster Section */}
       <section id="startup-hook" className="py-20 bg-[#090e1a] border-y border-white/10">
+        <RevealSection>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             
@@ -587,10 +594,13 @@ export default function App() {
 
           </div>
         </div>
+      {/* Features Section Close */}
+        </RevealSection>
       </section>
 
       {/* CORE FEATURES SECTION (Clear & User Friendly) */}
       <section id="features" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <RevealSection>
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs uppercase tracking-widest font-bold text-amber-400">Everything Included</span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white mt-1">Built to Run Your Whole Store</h2>
@@ -629,10 +639,13 @@ export default function App() {
             );
           })}
         </div>
+      {/* Features Section Close */}
+        </RevealSection>
       </section>
 
       {/* USER FRIENDLY & HUMAN-CENTERED UX HOOK */}
       <section id="user-friendly" className="py-20 bg-gradient-to-b from-[#090e1a] via-[#0d1527] to-[#090e1a] border-y border-white/10 relative overflow-hidden scroll-mt-20">
+        <RevealSection>
         {/* Subtle Ambient Background Watermark */}
         <div 
           className="absolute right-0 top-1/2 -translate-y-1/2 w-[700px] h-[500px] opacity-[0.06] pointer-events-none select-none rounded-3xl overflow-hidden"
@@ -723,10 +736,13 @@ export default function App() {
             </a>
           </div>
         </div>
+      {/* Features Section Close */}
+        </RevealSection>
       </section>
 
       {/* Interactive Suite Showcase */}
       <section id="interactive-suite" className="py-20 bg-[#0a0f1b] border-y border-white/10">
+        <RevealSection>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
@@ -1033,10 +1049,13 @@ export default function App() {
 
           </div>
         </div>
+      {/* Features Section Close */}
+        </RevealSection>
       </section>
 
       {/* LET'S CONNECT / LEAD CAPTURE SECTION */}
       <section id="connect" className="py-16 sm:py-24 bg-[#080c15] border-t border-white/10 relative">
+        <RevealSection>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-amber-400/30 bg-[#0e1627] p-5 sm:p-8 md:p-12 shadow-2xl">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
@@ -1216,10 +1235,13 @@ export default function App() {
             </div>
           </div>
         </div>
+      {/* Features Section Close */}
+        </RevealSection>
       </section>
 
       {/* FAQ Accordion */}
       <section id="faq" className="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <RevealSection>
         <div className="text-center mb-12">
           <span className="text-xs uppercase tracking-widest font-bold text-amber-400">Helpful Answers</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">Frequently Asked Questions</h2>
@@ -1246,6 +1268,8 @@ export default function App() {
             </div>
           ))}
         </div>
+      {/* Features Section Close */}
+        </RevealSection>
       </section>
 
       {/* Footer */}
@@ -1379,6 +1403,28 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Sticky Mobile Bottom CTA Bar */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 px-3 py-2.5 bg-[#080c15]/95 backdrop-blur-lg border-t border-white/10 flex items-center gap-2.5">
+        <a
+          href="#connect"
+          className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 font-bold text-xs shadow-lg shadow-amber-400/20 active:scale-95 transition-transform"
+        >
+          <HeartHandshake className="w-4 h-4" />
+          <span>Book Free Demo</span>
+        </a>
+        <button
+          type="button"
+          onClick={() => setAiOpen((prev) => !prev)}
+          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#141e33] border border-amber-400/30 text-amber-300 font-semibold text-xs active:scale-95 transition-transform cursor-pointer"
+        >
+          <Sparkles className="w-4 h-4 text-amber-400" />
+          <span>Ask AI</span>
+        </button>
+      </div>
+
+      {/* AI Assistant Widget */}
+      <AiAssistant isOpen={aiOpen} onToggle={setAiOpen} />
 
     </div>
   );
